@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">&#128230; Inventory Manager</div>
+    <nav class="tabs">
+        <button class="tab active" data-tab="dashboard">Dashboard</button>
+        <button class="tab" data-tab="products">Products</button>
+        <button class="tab" data-tab="categories">Categories</button>
+        <button class="tab" data-tab="suppliers">Suppliers</button>
+    </nav>
+    <a class="api-link" href="/swagger-ui.html" target="_blank">API Docs</a>
+</header>
+
+<main>
+    <section id="tab-dashboard" class="tab-panel active">
+        <div class="stat-cards" id="statCards"></div>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Low Stock Alerts</h3>
+                <table id="lowStockTable"></table>
+            </div>
+            <div class="card">
+                <h3>Recent Transactions</h3>
+                <table id="recentTransactionsTable"></table>
+            </div>
+        </div>
+    </section>
+
+    <section id="tab-products" class="tab-panel">
+        <div class="card">
+            <div class="toolbar">
+                <h3>Products</h3>
+                <div>
+                    <input type="text" id="productSearch" placeholder="Search by name...">
+                    <button class="btn primary" onclick="openProductModal()">+ Add Product</button>
+                </div>
+            </div>
+            <table id="productsTable"></table>
+        </div>
+    </section>
+
+    <section id="tab-categories" class="tab-panel">
+        <div class="card">
+            <div class="toolbar">
+                <h3>Categories</h3>
+                <button class="btn primary" onclick="openCategoryModal()">+ Add Category</button>
+            </div>
+            <table id="categoriesTable"></table>
+        </div>
+    </section>
+
+    <section id="tab-suppliers" class="tab-panel">
+        <div class="card">
+            <div class="toolbar">
+                <h3>Suppliers</h3>
+                <button class="btn primary" onclick="openSupplierModal()">+ Add Supplier</button>
+            </div>
+            <table id="suppliersTable"></table>
+        </div>
+    </section>
+</main>
+
+<!-- Product modal -->
+<div id="productModal" class="modal hidden">
+    <div class="modal-box">
+        <h3 id="productModalTitle">Add Product</h3>
+        <input type="hidden" id="productId">
+        <label>SKU</label><input id="pSku" required>
+        <label>Name</label><input id="pName" required>
+        <label>Description</label><textarea id="pDescription"></textarea>
+        <label>Price ($)</label><input id="pPrice" type="number" step="0.01" min="0.01" required>
+        <label>Reorder Level</label><input id="pReorder" type="number" min="0" required>
+        <label>Category</label><select id="pCategory"></select>
+        <label>Supplier</label><select id="pSupplier"></select>
+        <div class="modal-actions">
+            <button class="btn" onclick="closeModal('productModal')">Cancel</button>
+            <button class="btn primary" onclick="saveProduct()">Save</button>
+        </div>
+    </div>
+</div>
+
+<!-- Stock modal -->
+<div id="stockModal" class="modal hidden">
+    <div class="modal-box">
+        <h3 id="stockModalTitle">Adjust Stock</h3>
+        <input type="hidden" id="stockProductId">
+        <label>Quantity</label><input id="sQuantity" type="number" min="1" required>
+        <label>Reason</label><input id="sReason">
+        <div class="modal-actions">
+            <button class="btn" onclick="closeModal('stockModal')">Cancel</button>
+            <button class="btn primary" id="stockModalOk" onclick="submitStock()">Confirm</button>
+        </div>
+    </div>
+</div>
+
+<!-- Category modal -->
+<div id="categoryModal" class="modal hidden">
+    <div class="modal-box">
+        <h3 id="categoryModalTitle">Add Category</h3>
+        <input type="hidden" id="categoryId">
+        <label>Name</label><input id="cName" required>
+        <label>Description</label><input id="cDescription">
+        <div class="modal-actions">
+            <button class="btn" onclick="closeModal('categoryModal')">Cancel</button>
+            <button class="btn primary" onclick="saveCategory()">Save</button>
+        </div>
+    </div>
+</div>
+
+<!-- Supplier modal -->
+<div id="supplierModal" class="modal hidden">
+    <div class="modal-box">
+        <h3 id="supplierModalTitle">Add Supplier</h3>
+        <input type="hidden" id="supplierId">
+        <label>Name</label><input id="sName" required>
+        <label>Contact Person</label><input id="sContact">
+        <label>Email</label><input id="sEmail" type="email">
+        <label>Phone</label><input id="sPhone">
+        <label>Address</label><input id="sAddress">
+        <div class="modal-actions">
+            <button class="btn" onclick="closeModal('supplierModal')">Cancel</button>
+            <button class="btn primary" onclick="saveSupplier()">Save</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
